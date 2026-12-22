@@ -1,5 +1,5 @@
-amends "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Builtins.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl"
 
 // mise.lock pins its lock files by digest, so their bytes must not change.
 local verbatim = List("mise.lock", ".mise/locks/**")
@@ -14,7 +14,7 @@ local linters = new Mapping<String, Step | Group> {
   ["newlines"] = (Builtins.newlines) {
     exclude = verbatim
   }
-  ["jactionlint"] = Builtins.jactionlint
+  ["arbitre"] = Builtins.arbitre
   // --strict fails on any warning, including an option a newer Renovate has
   // deprecated, so a Renovate bump that changes the schema fails here first.
   // --no-global: a file argument is otherwise checked as self-hosted global
